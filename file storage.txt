@@ -1,0 +1,33 @@
+Practical 16: File Storage
+Definition:
+Stores data in file.
+
+Code:
+openFileOutput("data.txt",MODE_PRIVATE)
+
+⚙️ Step 1: Write Data to File
+package com.example.filestorageapp
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val data = "Hello Android File Storage"
+
+        val fileOutput = openFileOutput("data.txt", MODE_PRIVATE)
+        fileOutput.write(data.toByteArray())
+        fileOutput.close()
+    }
+}
+
+👉 Your core practical line:
+
+openFileOutput("data.txt", MODE_PRIVATE)
+⚙️ Step 2: Read Data from File
+val fileInput = openFileInput("data.txt")
+val text = fileInput.bufferedReader().useLines { it.joinToString("\n") }
+fileInput.close()

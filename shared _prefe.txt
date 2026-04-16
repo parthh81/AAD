@@ -1,0 +1,32 @@
+Practical 15: SharedPreferences
+Definition:
+Stores small data.
+
+Code:
+sp.edit().putString("name","Android").apply()
+
+⚙️ Step 1: Save Data
+package com.example.sharedprefapp
+
+import android.content.Context
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val sp = getSharedPreferences("MyPref", Context.MODE_PRIVATE)
+
+        sp.edit().putString("name", "Android").apply()
+    }
+}
+
+👉 Your core practical line:
+
+sp.edit().putString("name","Android").apply()
+⚙️ Step 2: Retrieve Data
+val sp = getSharedPreferences("MyPref", Context.MODE_PRIVATE)
+
+val name = sp.getString("name", "Default Value")

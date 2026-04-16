@@ -1,0 +1,47 @@
+Practical 17: SQLite
+Definition:
+Local database.
+
+Code:
+db.execSQL("CREATE TABLE student(id INT)")
+
+
+
+⚙️ Step 1: Create Database Helper Class
+package com.example.sqliteapp
+
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+
+class DBHelper(context: Context) :
+    SQLiteOpenHelper(context, "StudentDB", null, 1) {
+
+    override fun onCreate(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE student(id INT)")
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        db.execSQL("DROP TABLE IF EXISTS student")
+        onCreate(db)
+    }
+}
+
+👉 Your core practical line:
+
+db.execSQL("CREATE TABLE student(id INT)")
+⚙️ Step 2: Use Database in MainActivity
+package com.example.sqliteapp
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val dbHelper = DBHelper(this)
+        val db = dbHelper.writableDatabase
+    }
+}

@@ -1,0 +1,62 @@
+Practical 12: Menus
+Definition:
+Menus provide options.
+
+Code:
+override fun onCreateOptionsMenu(menu:Menu)
+
+Output:
+Menu Displayed
+
+
+⚙️ Step 1: Create Menu Resource File
+Go to: res → menu → New → Menu Resource File
+Name: menu_main.xml
+📄 menu_main.xml
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/menu_settings"
+        android:title="Settings"/>
+
+    <item
+        android:id="@+id/menu_about"
+        android:title="About"/>
+</menu>
+⚙️ Step 2: MainActivity.kt (Create Menu)
+package com.example.menuapp
+
+import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+    }
+
+    // Create menu
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_main, menu)
+        return true
+    }
+
+    // Handle menu item clicks
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.menu_settings -> {
+                Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show()
+                return true
+            }
+            R.id.menu_about -> {
+                Toast.makeText(this, "About Clicked", Toast.LENGTH_SHORT).show()
+                return true
+            }
+        }
+        return super.onOptionsItemSelected(item)
+    }
+}

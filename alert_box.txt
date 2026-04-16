@@ -1,0 +1,36 @@
+Practical 14: Dialog
+Definition: Create a one Alert Dialog
+Code:
+AlertDialog.Builder(this).show()
+
+Output:
+Dialog Shown
+
+
+⚙️ Code: MainActivity.kt
+package com.example.dialogapp
+
+import android.os.Bundle
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Alert")
+        builder.setMessage("This is an Alert Dialog")
+
+        builder.setPositiveButton("OK") { dialog, _ ->
+            dialog.dismiss()
+        }
+
+        builder.setNegativeButton("Cancel") { dialog, _ ->
+            dialog.dismiss()
+        }
+
+        builder.show()
+    }
+}

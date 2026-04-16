@@ -1,0 +1,35 @@
+Practical 18: Firebase
+Definition:
+Cloud database.
+
+Code:
+db.child("users").setValue("Android")
+
+⚙️ Step 1: Connect Firebase to Project
+Open project in Android Studio
+Go to Tools → Firebase
+Select Realtime Database
+Click Connect to Firebase
+⚙️ Step 2: Add Dependency
+implementation 'com.google.firebase:firebase-database:20.3.0'
+⚙️ Step 3: MainActivity.kt (Upload Data)
+package com.example.firebaseapp
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.database.FirebaseDatabase
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val db = FirebaseDatabase.getInstance().reference
+
+        db.child("users").setValue("Android")
+    }
+}
+
+👉 Your core practical line:
+
+db.child("users").setValue("Android")

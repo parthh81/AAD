@@ -1,0 +1,25 @@
+Practical 5: Simple Android App
+Definition: Hello World with The Android App.
+
+activity_main.xml
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Hello World!"
+    android:textSize="24sp"
+    android:layout_gravity="center"/>
+
+maianactivity.kt
+
+package com.example.helloworldapp
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+    }
+}
